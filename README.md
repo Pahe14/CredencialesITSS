@@ -52,9 +52,8 @@ Necesitas conexión a internet la primera vez para descargar las dependencias.
 1. En GitHub, pulsa **Code → Download ZIP** y descomprime en `~/CredencialesITSS`. Si el ZIP crea una carpeta como `CredencialesITSS-main`, renómbrala a `CredencialesITSS`.
    - También puedes clonar con Git:
      ```bash
-     git clone https://github.com/TU-USUARIO/CredencialesITSS.git ~/CredencialesITSS
+     git clone https://github.com/Pahe14/CredencialesITSS.git ~/CredencialesITSS
      ```
-     Cambia `TU-USUARIO` por tu usuario. La URL exacta está en **Code → HTTPS**.
 2. Abre una terminal y ejecuta:
    ```bash
    cd ~/CredencialesITSS
@@ -121,10 +120,9 @@ Si usas Git:
 
 ```powershell
 cd C:\
-git clone https://github.com/TU-USUARIO/CredencialesITSS.git CredencialesITSS
+git clone https://github.com/Pahe14/CredencialesITSS.git CredencialesITSS
 ```
 
-Cambia `TU-USUARIO` por tu usuario. La URL exacta está en **Code → HTTPS**.
 
 ### 3. Instala PHP, Composer y Node.js
 
@@ -263,10 +261,9 @@ npm -v
 **Opción B — Clonar con Git:**
 
 ```bash
-git clone https://github.com/TU-USUARIO/CredencialesITSS.git ~/CredencialesITSS
+git clone https://github.com/Pahe14/CredencialesITSS.git ~/CredencialesITSS
 ```
 
-Cambia `TU-USUARIO` por tu usuario. La URL exacta está en **Code → HTTPS**.
 
 Todos los comandos de esta guía usan `~/CredencialesITSS`.
 
