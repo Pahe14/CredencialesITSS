@@ -63,6 +63,10 @@ Luego cierra y abre PowerShell para actualizar el PATH.
 "@ -ForegroundColor Yellow
 }
 
+if ($root -match 'OneDrive' -or $root.Length -gt 80) {
+    Write-Warn 'Para evitar problemas de rutas largas o OneDrive, se recomienda mover el proyecto a C:\CredencialesITSS.'
+}
+
 if ($InstallHerd) {
     Write-Step 'Instalando Laravel Herd (PHP, Composer y Node.js)'
 
@@ -150,6 +154,11 @@ if (-not (Test-Tool 'composer')) {
 }
 
 $composerVersion = (composer --version --no-ansi 2>&1 | Select-Object -First 1)
+
+if ($composerVersion -notmatch 'Composer version 2\.') {
+    Stop-Setup 'Se necesita Composer 2. Instálalo desde https://getcomposer.org/download/'
+}
+
 Write-Ok $composerVersion
 
 # ---------------------------------------------------------------------------
@@ -182,6 +191,10 @@ if ($nodeVersion -lt [version]'20.0.0') {
 
 if ($nodeVersion -lt [version]'20.19.0') {
     Write-Warn 'Se recomienda Node.js 20.19+ o 22 LTS para Expo SDK 58.'
+}
+
+if ($nodeVersion.Major -gt 22) {
+    Write-Warn "Node.js $nodeVersionText es más nuevo que la versión recomendada (22 LTS). Si Expo falla, usa Node 22."
 }
 
 Write-Ok "Node.js $nodeVersionText / npm $((npm -v).Trim())"
@@ -433,7 +446,7 @@ Write-Host "   cd `"$app`""
 Write-Host '   npm run lan'
 Write-Host "`nSi la IP detectada no es la correcta:"
 Write-Host '   $env:EXPO_LAN_IP="192.168.1.50"; npm run lan'
-Write-Host "`nUsuarios de prueba:"
-Write-Host '   Alumno: alumno@itss.edu.mx / Admin1234! (si conservas la base actual)'
+Write-Host "`nUsuarios de prueba (base nueva):"
+Write-Host '   Alumno: alumno@itss.edu.mx / Password123!'
 Write-Host '   Admin:  admin@itss.edu.mx / Admin1234!'
-Write-Host "`nSi la base se creó desde cero, el alumno usa Password123!."
+Write-Host 'Si conservas una base de un ZIP anterior, el alumno usa Admin1234!.'
