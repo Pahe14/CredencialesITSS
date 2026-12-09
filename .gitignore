@@ -1,0 +1,26 @@
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.idea/
+.vscode/
+*.swp
+*~
+
+# Entornos locales (los .env.example sí se versionan)
+.env
+.env.local
+.env.*.local
+
+# Dependencias (se reinstalan con npm/composer)
+node_modules/
+vendor/
+
+# Bases de datos locales
+*.sqlite
+*.sqlite3
+
+# Logs
+*.log
